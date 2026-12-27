@@ -1,0 +1,17 @@
+{
+  // Settings for publishing on Cloudflare. There is no server code, only files.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Becomes part of the address: https://<name>.<your account>.workers.dev
+  "name": "exam-photo-tool",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  // Only one public address, no extra address for every version.
+  "preview_urls": false,
+  // Keep no visitor logs, and send no usage reports about this tool to Cloudflare.
+  "observability": { "enabled": false },
+  "send_metrics": false
+}

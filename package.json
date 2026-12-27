@@ -1,0 +1,38 @@
+{
+  "name": "exam-photo-tool",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "phone": "astro build && astro preview --host --port 4322",
+    "cloudflare": "astro build && wrangler dev --port 4324",
+    "deploy": "npm run check && npm run build && npm test && wrangler deploy",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "sources": "node scripts/spec-sources.ts",
+    "alerts": "node scripts/rule-alerts.ts",
+    "share-image": "node scripts/share-image.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "6.1.7",
+    "@jsquash/jpeg": "1.6.0",
+    "astro": "7.5.3",
+    "cropperjs": "1.7.0",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,151 @@
+---
+// A large photo becomes a small one that fits the form, then the signature is
+// written. It plays once, needs no script, and shows nobody real.
+---
+
+<svg class="art" viewBox="0 0 240 180" aria-hidden="true">
+  <rect class="paper" x="24" y="10" width="192" height="160" rx="12"></rect>
+  <path class="line" d="M118 36h70M118 52h52M118 68h62"></path>
+  <rect class="slot" x="42" y="28" width="58" height="72" rx="5"></rect>
+  <g class="photo">
+    <rect x="42" y="28" width="58" height="72" rx="5" fill="#dce8f6"></rect>
+    <circle cx="71" cy="56" r="13" fill="#1f5fa8"></circle>
+    <path d="M47 100c0-16 10-25 24-25s24 9 24 25z" fill="#1f5fa8"></path>
+  </g>
+  <rect class="slot" x="42" y="116" width="118" height="38" rx="5"></rect>
+  <path
+    class="ink"
+    pathLength="1"
+    d="M54 141c8-22 15-20 11-4-3 11 6 9 10-3 3-9 8-6 6 2-2 7 5 8 9-1 3-8 8-6 7 1-1 6 5 6 10-2 5-9 11-7 8 0-3 8 9 6 27-7"></path>
+  <g class="chip">
+    <rect x="112" y="80" width="84" height="26" rx="13"></rect>
+    <text class="before" x="154" y="98">2.4 MB</text>
+    <text class="now" x="154" y="98">48 KB</text>
+  </g>
+  <g class="tick">
+    <circle cx="188" cy="135" r="17"></circle>
+    <path d="M180 135.500l6 6 11-12"></path>
+  </g>
+</svg>
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .paper {
+    fill: var(--color-card);
+    stroke: var(--color-line);
+    stroke-width: 1.5;
+  }
+
+  .line {
+    stroke: var(--color-line);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .slot {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+  }
+
+  .ink {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+
+  .chip rect {
+    fill: var(--color-note);
+  }
+
+  text {
+    fill: var(--color-accent);
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .before {
+    opacity: 0;
+  }
+
+  .tick circle {
+    fill: var(--fill-good);
+  }
+
+  .tick path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .photo {
+      transform-origin: 71px 64px;
+      animation: land 0.9s 0.3s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+    }
+
+    .before {
+      animation: leave 0.3s 0.8s backwards;
+    }
+
+    .now {
+      animation: appear 0.3s 1s backwards;
+    }
+
+    .ink {
+      animation: write 1.1s 1.3s ease-in-out backwards;
+    }
+
+    .tick {
+      transform-origin: 188px 135px;
+      animation: pop 0.4s 2.4s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+    }
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translate(34px, 22px) scale(1.9) rotate(5deg);
+    }
+  }
+
+  @keyframes leave {
+    from {
+      opacity: 1;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes write {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+</style>

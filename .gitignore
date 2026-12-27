@@ -1,0 +1,26 @@
+# installed libraries and build output (recreated by npm)
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# test output
+test-results/
+playwright-report/
+
+# secrets and personal files must never be committed
+.env
+.env.*
+*.pem
+*.key
+
+# real photos and signatures used while testing by hand
+private-samples/
+
+# notes that must not become public
+private-notes/
+
+# editor and system files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,99 @@
+{
+  "id": "ssc",
+  "name": "SSC",
+  "checkedFor": [
+    "CGL 2026",
+    "CHSL 2026",
+    "GD Constable 2026"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "cgl-2026",
+      "title": "SSC CGL 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+      "documentDate": "2026-05-21",
+      "readFrom": "document"
+    },
+    {
+      "id": "chsl-2026",
+      "title": "SSC CHSL 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+      "documentDate": "2026-09-07",
+      "readFrom": "document"
+    },
+    {
+      "id": "gd-2026",
+      "title": "SSC GD Constable 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+      "documentDate": "2025-12-01",
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "cgl-2026",
+      "chsl-2026",
+      "gd-2026"
+    ],
+    "rules": [
+      "good-light",
+      "eye-level",
+      "look-at-camera",
+      "face-in-frame",
+      "no-cap-mask-glasses",
+      "no-photo-of-photo",
+      "no-earphones",
+      "bright-and-sharp",
+      "wear-shirt",
+      "same-look"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "signature",
+      "sourceIds": [
+        "cgl-2026",
+        "chsl-2026",
+        "gd-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "cm": {
+          "width": 6,
+          "height": 2
+        },
+        "dpi": 300,
+        "rules": [
+          "not-blurred-or-tiny",
+          "horizontal",
+          "fill-80-percent"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 709,
+          "height": 236
+        },
+        "dpi": 300,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    }
+  ],
+  "notes": [
+    "ssc-no-photo",
+    "ssc-width",
+    "ssc-dpi",
+    "ssc-ink",
+    "ssc-fill",
+    "ssc-aadhaar"
+  ]
+}

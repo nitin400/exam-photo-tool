@@ -1,0 +1,195 @@
+{
+  "id": "nabard",
+  "name": "NABARD",
+  "checkedFor": [
+    "Assistant Manager Grade A 2026 advertisement",
+    "Assistant Manager 2025 upload guide"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "advert-2026",
+      "title": "NABARD Assistant Manager Grade A 2026: final advertisement",
+      "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/2144954755Final%20Advertisement%20Grade%20A%20-%202026.pdf",
+      "documentDate": null,
+      "readFrom": "search"
+    },
+    {
+      "id": "guide-2025",
+      "title": "NABARD Assistant Manager 2025: upload guidelines",
+      "url": "https://ibpsreg.ibps.in/nbardamoct25/uploads/loadpdf.php?file=k7m5p+fQ15e2vMzlxcrS2czanJp9sc%2FKYaao1bWrpok%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "documentDate": "2025-11-08",
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "advert-2026",
+      "guide-2025"
+    ],
+    "rules": [
+      "good-light",
+      "light-background",
+      "look-at-camera",
+      "no-cap-coloured-glasses"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "advert-2026",
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "rules": [
+          "recent-colour-photo",
+          "light-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-reflections",
+          "no-cap-dark-glasses"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "photo.jpg"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "advert-2026",
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    },
+    {
+      "type": "thumb",
+      "sourceIds": [
+        "advert-2026",
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-or-blue-ink",
+          "own-hand",
+          "right-thumb-allowed"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "left-thumb.jpg"
+      }
+    },
+    {
+      "type": "declaration",
+      "sourceIds": [
+        "advert-2026",
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "in-english",
+          "exact-text",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "fileName": "declaration.jpg"
+      }
+    }
+  ],
+  "notes": [
+    "small-signature",
+    "photo-shape",
+    "nabard-advert"
+  ]
+}

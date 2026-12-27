@@ -1,0 +1,103 @@
+---
+import "../styles/global.css";
+import { getText, LANGUAGES, pathIn, type Language } from "../i18n";
+import theme from "./theme.js?raw";
+
+interface Props {
+  title: string;
+  // One or two sentences for search results and shared links.
+  description: string;
+  language: Language;
+  // The address of this page in English, such as "/privacy/". Null for the page
+  // that says "not found", which search engines must not list.
+  path: string | null;
+}
+
+// Shows Google Search Console that the website is ours. It must stay: without it,
+// Search Console locks its owner out after a while. It is not a secret.
+const GOOGLE_CODE = "fnc7XbRQJuYyL2kMDpXrpULHK_nmpprd1OlSGAlKdfE";
+
+const { title, description, language, path } = Astro.props;
+const t = getText(language);
+const fullTitle = `${title} | ${t("site.name")}`;
+const address = (code: Language) => new URL(pathIn(code, path ?? "/"), Astro.site).href;
+const languages = Object.keys(LANGUAGES) as Language[];
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f5fa8" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      path === null ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta name="google-site-verification" content={GOOGLE_CODE} />
+          <link rel="canonical" href={address(language)} />
+          {languages.map((code) => <link rel="alternate" hreflang={code} href={address(code)} />)}
+          <link rel="alternate" hreflang="x-default" href={address("en")} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={t("site.name")} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={address(language)} />
+          <meta property="og:image" content={new URL("/share.png", Astro.site).href} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
+    <script is:inline set:html={theme} />
+  </head>
+  <body>
+    <header>
+      <div class="page-width">
+        <a class="name" href={pathIn(language, "/")}>
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <rect x="4" y="2" width="24" height="28" rx="5"></rect>
+            <path d="M11.500 12a4.500 4.500 0 1 0 9 0 4.500 4.500 0 1 0-9 0M8.500 25c0-4.400 3.400-6.800 7.500-6.800s7.500 2.400 7.500 6.800z"></path>
+          </svg>
+          {t("site.name")}
+        </a>
+        <nav aria-label={t("site.languages")}>
+          {
+            Object.entries(LANGUAGES).map(([code, { name }]) => (
+              <a
+                href={pathIn(code as Language, path ?? "/")}
+                lang={code}
+                hreflang={code}
+                aria-current={code === language ? "true" : undefined}
+              >
+                {code === "en" ? <><span class="long">{name}</span><span class="short">EN</span></> : name}
+              </a>
+            ))
+          }
+        </nav>
+        <button type="button" id="night" aria-pressed="false" aria-label={t("site.night")} title={t("site.night")}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+            <g class="sun">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main class="page-width"><slot /></main>
+    <footer class="page-width">
+      <p>{t("site.notOfficial")}</p>
+      <nav>
+        <a href={pathIn(language, "/privacy/")}>{t("site.privacy")}</a>
+        <a href={pathIn(language, "/credits/")}>{t("site.credits")}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

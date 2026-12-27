@@ -1,0 +1,199 @@
+{
+  "id": "rbi",
+  "name": "RBI",
+  "checkedFor": [
+    "Officers in Grade B 2026",
+    "February 2026 recruitment"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "grade-b-2026",
+      "title": "RBI Grade B 2026: scanning and upload guidelines",
+      "url": "https://ibpsreg.ibps.in/rbisbmar26/uploads/loadpdf.php?file=k7m5p+fQ15e6vNTmw9bG3JucmdWyp5rXppSo3aRx&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "documentDate": "2026-04-27",
+      "readFrom": "document"
+    },
+    {
+      "id": "grade-b-2026-apply",
+      "title": "RBI Grade B 2026: how to apply",
+      "url": "https://ibpsreg.ibps.in/rbisbmar26/uploads/loadpdf.php?file=k7m5p+fQ15e6vNTmw9bG3JucmdWyp5rXppSo3aRx&t=zLjIrOLC1Ni005njxc8%3D",
+      "documentDate": "2026-04-27",
+      "readFrom": "document"
+    },
+    {
+      "id": "feb-2026",
+      "title": "RBI February 2026 recruitment: scanning and upload guidelines",
+      "url": "https://ibpsreg.ibps.in/rbijan26/uploads/loadpdf.php?file=k7m5p+fQ15e6vNTdwteXoJjWzst9tN%2FFppyXow%3D%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "documentDate": "2026-02-05",
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "grade-b-2026",
+      "grade-b-2026-apply",
+      "feb-2026"
+    ],
+    "rules": [
+      "good-light",
+      "light-background",
+      "look-at-camera",
+      "no-cap-coloured-glasses"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "grade-b-2026",
+        "grade-b-2026-apply",
+        "feb-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "rules": [
+          "recent-colour-photo",
+          "light-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-reflections",
+          "no-cap-dark-glasses"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "photo.jpg"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "grade-b-2026",
+        "grade-b-2026-apply",
+        "feb-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    },
+    {
+      "type": "thumb",
+      "sourceIds": [
+        "grade-b-2026",
+        "grade-b-2026-apply",
+        "feb-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "rules": [
+          "white-paper",
+          "black-or-blue-ink",
+          "own-hand",
+          "right-thumb-allowed"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "left-thumb.jpg",
+        "ourChoice": "ibps-portal"
+      }
+    },
+    {
+      "type": "declaration",
+      "sourceIds": [
+        "grade-b-2026",
+        "grade-b-2026-apply",
+        "feb-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "in-english",
+          "exact-text",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "fileName": "declaration.jpg",
+        "ourChoice": "ibps-portal"
+      }
+    }
+  ],
+  "notes": [
+    "small-signature",
+    "photo-shape",
+    "rbi-website"
+  ]
+}

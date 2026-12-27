@@ -1,0 +1,176 @@
+---
+import ExamBadge from "../../components/ExamBadge.astro";
+import HeroArt from "../../components/HeroArt.astro";
+import Icon from "../../components/Icon.astro";
+import { exams } from "../../data";
+import { getText, languagePages, pathIn, type Language } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => languagePages;
+
+const { language } = Astro.props as { language: Language };
+const t = getText(language);
+const promises = [
+  ["lock", "home.private"],
+  ["official", "home.official"],
+  ["free", "home.free"],
+] as const;
+---
+
+<Base title={t("home.pageTitle")} description={t("site.description")} language={language} path="/">
+  <div class="hero">
+    <div>
+      <h1>{t("home.title")}</h1>
+      <p>{t("home.intro")}</p>
+    </div>
+    <HeroArt />
+  </div>
+  <ul class="promises">
+    {promises.map(([icon, text]) => <li><Icon name={icon} size={22} />{t(text)}</li>)}
+  </ul>
+
+  <h2>{t("home.choose")}</h2>
+  <ul class="exams">
+    {
+      exams.map(({ id, name }) => (
+        <li>
+          <a class="card" href={pathIn(language, `/exams/${id}/`)}>
+            <ExamBadge exam={id} />
+            <strong>{name}</strong>
+          </a>
+        </li>
+      ))
+    }
+    <li class="wide">
+      <a class="card" href={pathIn(language, "/custom/")}>
+        <ExamBadge exam="custom" />
+        <span>
+          <strong>{t("home.custom")}</strong>
+          <small>{t("home.customWhy")}</small>
+        </span>
+      </a>
+    </li>
+  </ul>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 31vw, 15rem);
+    gap: var(--space-m);
+    align-items: center;
+    margin-block: var(--space-s) var(--space-m);
+  }
+
+  h1 {
+    margin-bottom: var(--space-s);
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+  }
+
+  .hero p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .promises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: var(--space-l);
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  li {
+    margin: 0;
+  }
+
+  .promises li {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+  }
+
+  .promises :global(svg) {
+    color: var(--color-good);
+  }
+
+  .exams {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    height: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-card);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+  }
+
+  .wide .card {
+    border-style: dashed;
+    box-shadow: none;
+  }
+
+  .card:hover {
+    border-color: var(--color-accent);
+  }
+
+  strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  small {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .exams li {
+      animation: rise 0.45s calc(var(--place, 0) * 45ms) backwards;
+    }
+
+    .exams li:nth-child(2) { --place: 1; }
+    .exams li:nth-child(3) { --place: 2; }
+    .exams li:nth-child(4) { --place: 3; }
+    .exams li:nth-child(5) { --place: 4; }
+    .exams li:nth-child(6) { --place: 5; }
+    .exams li:nth-child(7) { --place: 6; }
+    .exams li:nth-child(8) { --place: 7; }
+    .exams li:nth-child(9) { --place: 8; }
+
+    .card {
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-high);
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+  }
+</style>

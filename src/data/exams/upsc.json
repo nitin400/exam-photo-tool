@@ -1,0 +1,160 @@
+{
+  "id": "upsc",
+  "name": "UPSC",
+  "checkedFor": [
+    "UPSC Common Application Form"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "photo-sign-sheet",
+      "title": "UPSC instructions for uploading the photo and signature",
+      "url": "https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf",
+      "documentDate": "2026-02-04",
+      "readFrom": "document"
+    },
+    {
+      "id": "faq-pdf",
+      "title": "UPSC application FAQ (PDF)",
+      "url": "https://upsconline.gov.in/upsc/OTRP/candidate/FAQs.pdf",
+      "documentDate": "2025-02-04",
+      "readFrom": "document"
+    },
+    {
+      "id": "faq-page",
+      "title": "UPSC application FAQ (web page)",
+      "url": "https://upsconline.gov.in/upsc/OTRP/candidate/faq.php",
+      "documentDate": null,
+      "readFrom": "search"
+    },
+    {
+      "id": "documents-sheet",
+      "title": "UPSC instructions for uploading documents",
+      "url": "https://upsconline.nic.in/candidate/resources/bzh30/login/upsc-candidates-portal/dist/assets/Instructions%20for%20uploading%20documents-new-2-CFBYTKvU.pdf",
+      "documentDate": "2025-07-31",
+      "readFrom": "document"
+    },
+    {
+      "id": "ifos-2025",
+      "title": "UPSC Indian Forest Service 2025 notice",
+      "url": "https://www.upsc.gov.in/uploads/2026/05/Indian-Forest-Service-Preliminary-Examination-2025-Notice-E.pdf",
+      "documentDate": null,
+      "readFrom": "search"
+    },
+    {
+      "id": "nda-2027",
+      "title": "UPSC NDA and NA (I) 2027 notice",
+      "url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+      "documentDate": null,
+      "readFrom": "search"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "photo-sign-sheet"
+    ],
+    "rules": [
+      "good-light"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "photo-sign-sheet",
+        "faq-pdf"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 200
+        },
+        "pixelRange": {
+          "min": {
+            "width": 550,
+            "height": 550
+          },
+          "max": {
+            "width": 1000,
+            "height": 1000
+          }
+        },
+        "rules": [
+          "recent-colour-photo",
+          "white-background",
+          "face-75-percent",
+          "ears-visible",
+          "look-at-camera",
+          "eyes-visible",
+          "no-shadows",
+          "not-signed",
+          "matches-live-photo"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 700,
+          "height": 900
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 200
+        },
+        "fileName": "photo.jpg",
+        "ourChoice": "upsc-photo"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "photo-sign-sheet",
+        "faq-pdf",
+        "nda-2027"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 100
+        },
+        "pixelRange": {
+          "min": {
+            "width": 350,
+            "height": 350
+          },
+          "max": {
+            "width": 500,
+            "height": 500
+          }
+        },
+        "rules": [
+          "three-signatures",
+          "white-paper",
+          "black-ink",
+          "own-hand"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 500,
+          "height": 500
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 100
+        },
+        "fileName": "signature.jpg",
+        "ourChoice": "upsc-signature"
+      }
+    }
+  ],
+  "notes": [
+    "upsc-largest-kb",
+    "upsc-smallest-kb",
+    "upsc-pixels",
+    "upsc-three",
+    "upsc-file-name"
+  ]
+}

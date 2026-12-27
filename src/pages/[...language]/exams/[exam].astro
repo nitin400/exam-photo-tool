@@ -1,0 +1,131 @@
+---
+import ExamBadge from "../../../components/ExamBadge.astro";
+import { FileTool } from "../../../components/FileTool";
+import { kbText } from "../../../components/kb-text";
+import PageTop from "../../../components/PageTop.astro";
+import PrivacyNote from "../../../components/PrivacyNote.astro";
+import SscPhotoGuide from "../../../components/SscPhotoGuide.astro";
+import { exams } from "../../../data";
+import type { ExamRules } from "../../../data/schema";
+import { getText, languagePages, showDate, toolTexts, type Language, type TextKey } from "../../../i18n";
+import Base from "../../../layouts/Base.astro";
+
+export const getStaticPaths = () =>
+  languagePages.flatMap(({ params, props }) =>
+    exams.map((exam) => ({ params: { ...params, exam: exam.id }, props: { ...props, exam } })),
+  );
+
+const { exam, language } = Astro.props as { exam: ExamRules; language: Language };
+const { livePhoto, name } = exam;
+const isSsc = exam.id === "ssc";
+const hasPhoto = exam.uploads.some(({ type }) => type === "photo");
+const t = getText(language);
+const checked = showDate(language, exam.lastChecked);
+
+// For search results: the sizes people search for, straight from our rules.
+const sizes = exam.uploads.map(
+  ({ type, official, output }) =>
+    `${t(`upload.${type}`)}: ${t("tool.size", output.pixels)}, ${kbText(official.kb, t)}.`,
+);
+const description = [name, ...sizes, t("exam.descriptionEnd")].join(" ");
+
+const choices = new Set(exam.uploads.flatMap(({ output }) => output.ourChoice ?? []));
+const notes = [...exam.notes.map((note) => `note.${note}`), ...[...choices].map((choice) => `choice.${choice}`)];
+---
+
+<Base
+  title={t(hasPhoto ? "exam.pageTitle" : "exam.pageTitleLive", { exam: name })}
+  description={description}
+  language={language}
+  path={`/exams/${exam.id}/`}
+>
+  <PageTop language={language} title={t(hasPhoto ? "exam.title" : "exam.titleLive", { exam: name })}>
+    <ExamBadge slot="badge" exam={exam.id} large />
+    <a class="checked" href="#sources">✓ {t("exam.checked", { date: checked })}</a>
+  </PageTop>
+  {isSsc && <p class="note"><a href="#live-photo">{t("guide.link")}</a></p>}
+
+  <noscript><p class="note">{t("exam.noScript")}</p></noscript>
+  <FileTool client:load texts={toolTexts(language, exam.uploads)} uploads={exam.uploads} />
+  <PrivacyNote language={language} />
+
+  {isSsc && <section id="live-photo"><SscPhotoGuide t={t} rules={livePhoto.rules} /></section>}
+
+  <div class="folds">
+    {
+      !isSsc && (
+        <details id="live-photo">
+          <summary>{t("exam.livePhoto")}</summary>
+          <p>{t(livePhoto.needed === "yes" ? "exam.livePhotoIntro" : "exam.livePhotoOptional")}</p>
+          {livePhoto.rules.length > 0 && (
+            <ul>{livePhoto.rules.map((rule) => <li>{t(`rule.${rule}` as TextKey)}</li>)}</ul>
+          )}
+        </details>
+      )
+    }
+    <details>
+      <summary>{t("exam.goodToKnow")}</summary>
+      <ul>{notes.map((note) => <li>{t(note as TextKey)}</li>)}</ul>
+    </details>
+    <details id="sources">
+      <summary>{t("exam.sources")}</summary>
+      <p>{t("exam.checkedFor", { list: exam.checkedFor.join(", ") })}</p>
+      <ul>
+        {
+          exam.sources.map(({ title, url, documentDate, readFrom }) => {
+            const remarks = [
+              documentDate && t("exam.sourceDated", { date: showDate(language, documentDate) }),
+              readFrom === "search" && t("exam.sourceSearch"),
+            ].filter(Boolean);
+            return (
+              <li>
+                <a href={url} rel="noreferrer">{title}</a>
+                {remarks.length > 0 && ` (${remarks.join(", ")})`}
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p>
+        {t("exam.sourcesIntro", { date: checked })}
+        {
+          exam.recheck &&
+            t("exam.recheck", {
+              date: showDate(language, exam.recheck.on),
+              why: t(`recheck.${exam.recheck.why}` as TextKey),
+            })
+        }
+      </p>
+    </details>
+  </div>
+</Base>
+
+<script>
+  // A link to a folded part of the page also opens it.
+  const open = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  addEventListener("hashchange", open);
+  open();
+</script>
+
+<style>
+  .checked {
+    display: inline-block;
+    margin-block: -0.5rem;
+    padding-block: 0.625rem;
+    color: var(--color-good);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  section {
+    margin-block: calc(1.5 * var(--space-l));
+    scroll-margin-top: var(--space-m);
+  }
+
+  .folds {
+    margin-top: var(--space-l);
+  }
+</style>

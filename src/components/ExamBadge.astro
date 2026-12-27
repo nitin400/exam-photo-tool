@@ -1,0 +1,44 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+// A coloured picture for each exam, so it is quick to find. We drew them
+// ourselves: with official logos, this would look like a government website.
+interface Props {
+  exam: string;
+  large?: boolean;
+}
+
+const { exam, large = false } = Astro.props;
+---
+
+<span class:list={["badge", exam, { large }]}><Icon name={exam as IconName} size={large ? 32 : 26} /></span>
+
+<style>
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: var(--badge);
+  }
+
+  .large {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+  }
+
+  /* The name lets the badge travel from the home page to the page of the exam. */
+  .ssc { --badge: #b4442c; view-transition-name: badge-ssc; }
+  .upsc { --badge: #1f5fa8; view-transition-name: badge-upsc; }
+  .ibps { --badge: #6d3fb0; view-transition-name: badge-ibps; }
+  .sbi { --badge: #0f766e; view-transition-name: badge-sbi; }
+  .rbi { --badge: #8d5d00; view-transition-name: badge-rbi; }
+  .sebi { --badge: #a62b5b; view-transition-name: badge-sebi; }
+  .nabard { --badge: #2c7a3f; view-transition-name: badge-nabard; }
+  .mpsc { --badge: #b04a06; view-transition-name: badge-mpsc; }
+  .custom { --badge: #455364; view-transition-name: badge-custom; }
+</style>

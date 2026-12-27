@@ -1,0 +1,48 @@
+---
+import { getText, languagePages, showDate, type Language } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+
+// Change this date whenever the meaning of the text changes.
+const CHANGED = "2026-12-27";
+
+export const getStaticPaths = () => languagePages;
+
+const { language } = Astro.props as { language: Language };
+const t = getText(language);
+---
+
+<Base title={t("privacy.title")} description={t("privacy.short")} language={language} path="/privacy/">
+  <h1>{t("privacy.title")}</h1>
+  <p class="note">{t("privacy.short")}</p>
+
+  <h2>{t("privacy.pictures")}</h2>
+  <p>{t("privacy.pictures1")}</p>
+  <p>{t("privacy.pictures2")}</p>
+  <p>{t("privacy.pictures3")}</p>
+
+  <h2>{t("privacy.shared")}</h2>
+  <p>{t("privacy.shared1")}</p>
+
+  <h2>{t("privacy.collect")}</h2>
+  <p>{t("privacy.collect1")}</p>
+
+  <h2>{t("privacy.host")}</h2>
+  <p>{t("privacy.host1")}</p>
+  <p><a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">{t("privacy.host2")}</a></p>
+
+  <h2>{t("privacy.check")}</h2>
+  <ol>
+    <li>{t("privacy.check1")}</li>
+    <li>{t("privacy.check2")}</li>
+    <li>{t("privacy.check3")}</li>
+  </ol>
+  <p>{t("privacy.enforce")}</p>
+
+  <p class="muted">{t("privacy.changed", { date: showDate(language, CHANGED) })}</p>
+</Base>
+
+<style>
+  h2 {
+    margin-top: var(--space-l);
+  }
+</style>

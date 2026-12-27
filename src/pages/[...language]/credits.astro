@@ -1,0 +1,74 @@
+---
+import astro from "../../../node_modules/astro/LICENSE?raw";
+import cropper from "../../../node_modules/cropperjs/LICENSE?raw";
+import mozjpeg from "../../../node_modules/@jsquash/jpeg/codec/LICENSE.codec.md?raw";
+import jsquash from "../../../node_modules/@jsquash/jpeg/LICENSE?raw";
+import preact from "../../../node_modules/preact/LICENSE?raw";
+import signals from "../../../node_modules/@preact/signals/LICENSE?raw";
+import models from "../../engine/models/LICENSE?raw";
+import { getText, languagePages, type Language } from "../../i18n";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = () => languagePages;
+
+const { language } = Astro.props as { language: Language };
+const t = getText(language);
+
+// Every library whose code reaches the visitor, with the licence text that came
+// with the installed version. A test checks that none is missing.
+const libraries = [
+  {
+    name: "MozJPEG",
+    why: "credits.mozjpeg",
+    url: "https://github.com/mozilla/mozjpeg",
+    licence: mozjpeg,
+    // The licence asks for exactly this sentence.
+    notice: "This software is based in part on the work of the Independent JPEG Group.",
+  },
+  { name: "jSquash (@jsquash/jpeg)", why: "credits.jsquash", url: "https://github.com/jamsinclair/jSquash", licence: jsquash },
+  {
+    name: "MediaPipe BlazeFace and Selfie Segmenter",
+    why: "credits.models",
+    url: "https://ai.google.dev/edge/mediapipe/solutions/guide",
+    licence: models,
+  },
+  { name: "Cropper.js (cropperjs)", why: "credits.cropper", url: "https://github.com/fengyuanchen/cropperjs", licence: cropper },
+  {
+    name: "Preact (preact, @preact/signals)",
+    why: "credits.preact",
+    url: "https://preactjs.com/",
+    licence: `${preact}\n\n@preact/signals\n\n${signals}`,
+  },
+  { name: "Astro (astro, @astrojs/preact)", why: "credits.astro", url: "https://astro.build/", licence: astro },
+] as const;
+---
+
+<Base title={t("credits.title")} description={t("credits.intro")} language={language} path="/credits/">
+  <h1>{t("credits.title")}</h1>
+  <p>{t("credits.intro")}</p>
+  {
+    libraries.map(({ name, why, url, licence, ...more }) => (
+      <section>
+        <h2><a href={url} rel="noreferrer">{name}</a></h2>
+        <p>{t(why)}</p>
+        {"notice" in more && <p>{more.notice}</p>}
+        <details>
+          <summary>{t("credits.licence", { name })}</summary>
+          <pre>{licence}</pre>
+        </details>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  section {
+    margin-top: var(--space-l);
+  }
+
+  pre {
+    font-size: 0.8125rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import type { GetText, TextKey } from "../i18n";
+import PhotoExample from "./PhotoExample.astro";
+
+interface Props {
+  t: GetText;
+  rules: string[];
+}
+
+const { t, rules } = Astro.props;
+const examples = ["good", "low", "turned", "dark", "glasses", "background"] as const;
+const tips = ["guide.tipWindow", "guide.tipBooks", "guide.tipLens", "guide.tipPreview"] as const;
+---
+
+<h2>{t("guide.title")}</h2>
+<p>{t("guide.intro")}</p>
+
+<div class="examples" role="group" aria-label={t("guide.examples")}>
+  {examples.map((kind) => <PhotoExample kind={kind} caption={t(`guide.${kind}`)} />)}
+</div>
+<p class="muted">{t("guide.examplesIntro")}</p>
+
+<details>
+  <summary>{t("guide.rules")}</summary>
+  <ul>
+    {rules.map((rule) => <li>{t(`rule.${rule}` as TextKey)}</li>)}
+  </ul>
+  <ul>
+    {tips.map((tip) => <li>{t(tip)}</li>)}
+  </ul>
+</details>
+
+<style>
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-m) 0.75rem;
+    margin-bottom: var(--space-m);
+  }
+
+  @media (min-width: 40rem) {
+    .examples {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+</style>

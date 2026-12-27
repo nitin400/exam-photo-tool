@@ -1,0 +1,21 @@
+# Security rules that Cloudflare sends with every file.
+# Each page also carries its own list of allowed scripts (see astro.config.mjs).
+/*
+  Content-Security-Policy: connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The background worker does not follow the rules of the page, so it gets its own.
+# Browsers keep these files for an hour without asking, so the tool works without
+# internet. After that they still use them, but look for a newer answer at the same
+# time. Never "a year": this rule also applies to "not found" answers, which can
+# happen in the first moments after publishing.
+/_astro/*
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000

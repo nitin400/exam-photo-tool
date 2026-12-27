@@ -1,0 +1,182 @@
+{
+  "id": "sbi",
+  "name": "SBI",
+  "checkedFor": [
+    "Probationary Officer 2026"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "po-2026",
+      "title": "SBI PO 2026: upload guidelines",
+      "url": "https://ibpsreg.ibps.in/sbipojun26/uploads/loadpdf.php?file=k7m5p+fQ15e7vNTj0NPa2JucmdWyp5rXppSo3aRx&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "documentDate": "2026-06-14",
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "po-2026"
+    ],
+    "rules": [
+      "good-light",
+      "light-background",
+      "look-at-camera",
+      "no-cap-coloured-glasses"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "po-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "rules": [
+          "recent-colour-photo",
+          "light-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-reflections",
+          "no-cap-dark-glasses"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "photo.jpg"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "po-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    },
+    {
+      "type": "thumb",
+      "sourceIds": [
+        "po-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-or-blue-ink",
+          "own-hand",
+          "right-thumb-allowed"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "left-thumb.jpg"
+      }
+    },
+    {
+      "type": "declaration",
+      "sourceIds": [
+        "po-2026"
+      ],
+      "official": {
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "in-english",
+          "exact-text",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "fileName": "declaration.jpg"
+      }
+    }
+  ],
+  "notes": [
+    "small-signature",
+    "photo-shape",
+    "sbi-clerk"
+  ]
+}

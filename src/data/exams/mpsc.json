@@ -1,0 +1,111 @@
+{
+  "id": "mpsc",
+  "name": "MPSC",
+  "checkedFor": [
+    "MPSC Online profile"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "instructions",
+      "title": "MPSC Online: instructions for filling the application form",
+      "url": "https://mpsconline.gov.in/downloads/Instructions-for-Filling-the-Application-Form.pdf",
+      "documentDate": "2021-05-21",
+      "readFrom": "document"
+    },
+    {
+      "id": "user-manual",
+      "title": "MPSC Online: user manual",
+      "url": "https://mpsconline.gov.in/Guidelines/userManual.pdf",
+      "documentDate": "2021-05-21",
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "optional",
+    "sourceIds": [
+      "user-manual"
+    ],
+    "rules": []
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "instructions",
+        "user-manual"
+      ],
+      "official": {
+        "kb": {
+          "min": null,
+          "max": 50
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "maxFileNameLength": 10,
+        "rules": [
+          "recent-colour-photo",
+          "solid-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-watermark"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 413,
+          "height": 531
+        },
+        "dpi": 300,
+        "kb": {
+          "min": null,
+          "max": 50
+        },
+        "fileName": "photo.jpg",
+        "ourChoice": "print-quality"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "instructions",
+        "user-manual"
+      ],
+      "official": {
+        "kb": {
+          "min": null,
+          "max": 50
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 1.5
+        },
+        "maxFileNameLength": 10,
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "no-watermark"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 413,
+          "height": 177
+        },
+        "dpi": 300,
+        "kb": {
+          "min": null,
+          "max": 50
+        },
+        "fileName": "sign.jpg",
+        "ourChoice": "print-quality"
+      }
+    }
+  ],
+  "notes": [
+    "mpsc-2021"
+  ]
+}

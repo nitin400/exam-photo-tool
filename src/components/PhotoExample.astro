@@ -1,0 +1,90 @@
+---
+// A simple drawing of a good or bad live photo. It shows nobody real.
+interface Props {
+  kind: "good" | "low" | "turned" | "dark" | "glasses" | "background";
+  caption: string;
+}
+
+const { kind, caption } = Astro.props;
+const good = kind === "good";
+const turned = kind === "turned";
+const low = kind === "low";
+const SKIN = "#b9825a";
+const HAIR = "#2b211c";
+---
+
+<figure>
+  <svg viewBox="0 0 100 120" aria-hidden="true">
+    <rect width="100" height="120" fill={low ? "#ddd6ca" : "#e9edf1"}></rect>
+    {
+      kind === "background" && (
+        <>
+          <rect x="66" width="34" height="60" fill="#3f8f6b" />
+          <rect x="66" y="20" width="34" height="18" fill="#f4f4f4" />
+          <path d="M0 0h17v120H0z" fill="#c9a86a" />
+          <path d="M5 0v120M11 0v120" stroke="#a5834a" stroke-width="2" />
+        </>
+      )
+    }
+    {low && <path d="M0 20 100 6M12 0l10 17M78 0l-6 10" stroke="#9c917c" stroke-width="2.5" />}
+    <path d="M6 120c0-22 17-31 44-31s44 9 44 31z" fill="#f7f9fb" stroke="#9fabb8" stroke-width="1.5"></path>
+    <g transform={low ? "translate(50 88) scale(.92 .78) translate(-50 -88)" : undefined}>
+      <path d="M40 72h20v18c-5 7-15 7-20 0z" fill="#9f6d49"></path>
+      <ellipse cx="50" cy="52" rx="21" ry="27" fill={SKIN}></ellipse>
+      {
+        turned ? (
+          <>
+            <path d="M70 49l6 9-6 2z" fill={SKIN} />
+            <path d="M52 17c-19 0-27 13-26 34 1 9 4 16 9 20 2-9 2-17 8-22 8 0 17-6 20-15 3 2 6 4 8 8 0-15-6-25-19-25z" fill={HAIR} />
+            <circle cx="63" cy="50" r="2.3" fill={HAIR} />
+            <path d="M61 66q4 2 8 0" stroke="#7d3f35" stroke-width="2" fill="none" stroke-linecap="round" />
+          </>
+        ) : (
+          <>
+            <path d="M28 51c-3-24 8-34 22-34s25 10 22 34c-2-9-6-14-10-16-8 4-19 4-25 0-4 3-7 8-9 16z" fill={HAIR} />
+            <circle cx="41" cy="52" r="2.3" fill={HAIR} />
+            <circle cx="59" cy="52" r="2.3" fill={HAIR} />
+            <path d="M43 67q7 3 14 0" stroke="#7d3f35" stroke-width="2" fill="none" stroke-linecap="round" />
+          </>
+        )
+      }
+    </g>
+    {
+      kind === "glasses" && (
+        <g fill="#fff" fill-opacity=".35" stroke="#1f3f8a" stroke-width="2.5">
+          <rect x="32" y="46" width="16" height="12" rx="4" />
+          <rect x="52" y="46" width="16" height="12" rx="4" />
+          <path d="M48 51h4" />
+        </g>
+      )
+    }
+    {kind === "dark" && <rect width="100" height="120" fill="#0b0d10" opacity=".68" />}
+    <circle cx="86" cy="106" r="10" fill={good ? "#1c7a43" : "#b3261e"} stroke="#fff" stroke-width="2"></circle>
+    <path
+      d={good ? "M81.500 106.500l3 3 6-7" : "M82.500 102.500l7 7m0-7l-7 7"}
+      fill="none"
+      stroke="#fff"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  figcaption {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+</style>

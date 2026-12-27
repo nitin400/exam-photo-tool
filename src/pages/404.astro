@@ -1,0 +1,31 @@
+---
+import { getText, LANGUAGES, pathIn, type Language } from "../i18n";
+import Base from "../layouts/Base.astro";
+
+// There is only one page for wrong addresses, so it speaks every language.
+const t = getText("en");
+const languages = Object.keys(LANGUAGES) as Language[];
+---
+
+<Base title={t("missing.title")} description={t("missing.text")} language="en" path={null}>
+  {
+    languages.map((language) => {
+      const text = getText(language);
+      const Title = language === "en" ? "h1" : "h2";
+      return (
+        <section lang={language}>
+          <Title>{text("missing.title")}</Title>
+          <p>
+            {text("missing.text")} <a href={pathIn(language, "/")}>{text("site.home")}</a>
+          </p>
+        </section>
+      );
+    })
+  }
+</Base>
+
+<style>
+  section {
+    margin-bottom: var(--space-l);
+  }
+</style>

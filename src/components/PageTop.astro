@@ -1,0 +1,45 @@
+---
+import { getText, pathIn, type Language } from "../i18n";
+
+// The top of every page with a tool: the way back, the badge and the title.
+interface Props {
+  language: Language;
+  title: string;
+}
+
+const { language, title } = Astro.props;
+---
+
+<a class="back" href={pathIn(language, "/")}>← {getText(language)("exam.back")}</a>
+<div class="top">
+  <slot name="badge" />
+  <div>
+    <h1>{title}</h1>
+    <p><slot /></p>
+  </div>
+</div>
+
+<style>
+  .back {
+    display: inline-block;
+    padding-block: 0.625rem;
+  }
+
+  .top {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    margin-bottom: var(--space-l);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.375rem, 5vw, 2rem);
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+</style>

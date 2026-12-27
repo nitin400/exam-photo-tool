@@ -1,0 +1,192 @@
+{
+  "id": "sebi",
+  "name": "SEBI",
+  "checkedFor": [
+    "Officer Grade A 2025 upload guide"
+  ],
+  "lastChecked": "2026-12-26",
+  "recheck": {
+    "on": "2027-01-29",
+    "why": "sebi-advert"
+  },
+  "sources": [
+    {
+      "id": "guide-2025",
+      "title": "SEBI Officer Grade A 2025: upload guidelines",
+      "url": "https://ibpsreg.ibps.in/sebisep25/uploads/loadpdf.php?file=k7m5p+fQ15e7v83c1M7VnJ6V2sm0cN7Yk6ed13A%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "documentDate": "2025-10-29",
+      "readFrom": "document"
+    },
+    {
+      "id": "advance-2026",
+      "title": "SEBI Officer Grade A 2026: advance notice",
+      "url": "https://www.sebi.gov.in/sebi_data/careerfiles/dec-2026/1798022178792.pdf",
+      "documentDate": null,
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "guide-2025"
+    ],
+    "rules": [
+      "good-light",
+      "light-background",
+      "look-at-camera",
+      "no-cap-coloured-glasses"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "rules": [
+          "recent-colour-photo",
+          "light-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-reflections",
+          "no-cap-dark-glasses"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "photo.jpg"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    },
+    {
+      "type": "thumb",
+      "sourceIds": [
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-or-blue-ink",
+          "own-hand"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "left-thumb.jpg"
+      }
+    },
+    {
+      "type": "declaration",
+      "sourceIds": [
+        "guide-2025"
+      ],
+      "official": {
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "in-english",
+          "exact-text",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "fileName": "declaration.jpg"
+      }
+    }
+  ],
+  "notes": [
+    "small-signature",
+    "photo-shape",
+    "sebi-2025"
+  ]
+}

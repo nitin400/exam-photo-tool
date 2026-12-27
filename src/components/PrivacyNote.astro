@@ -1,0 +1,24 @@
+---
+import { getText, pathIn, type Language } from "../i18n";
+import Icon from "./Icon.astro";
+
+const { language } = Astro.props as { language: Language };
+const t = getText(language);
+---
+
+<p class="note">
+  <Icon name="lock" size={22} />
+  <span>{t("exam.privacy")} <a href={pathIn(language, "/privacy/")}>{t("site.privacy")}</a></span>
+</p>
+
+<style>
+  p {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+  }
+
+  p :global(svg) {
+    color: var(--color-good);
+  }
+</style>

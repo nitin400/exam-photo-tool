@@ -1,0 +1,196 @@
+{
+  "id": "ibps",
+  "name": "IBPS",
+  "checkedFor": [
+    "CRP PO/MT XVI (2026)",
+    "CRP CSA (Clerk) XVI (2026)"
+  ],
+  "lastChecked": "2026-12-26",
+  "sources": [
+    {
+      "id": "po-xvi",
+      "title": "IBPS CRP PO/MT XVI: detailed notification",
+      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "documentDate": "2026-06-30",
+      "readFrom": "document"
+    },
+    {
+      "id": "csa-xvi",
+      "title": "IBPS CRP CSA XVI: notification",
+      "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+      "documentDate": null,
+      "readFrom": "document"
+    }
+  ],
+  "livePhoto": {
+    "needed": "yes",
+    "sourceIds": [
+      "po-xvi",
+      "csa-xvi"
+    ],
+    "rules": [
+      "good-light",
+      "light-background",
+      "look-at-camera",
+      "no-cap-coloured-glasses"
+    ]
+  },
+  "uploads": [
+    {
+      "type": "photo",
+      "sourceIds": [
+        "po-xvi",
+        "csa-xvi"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "cm": {
+          "width": 3.5,
+          "height": 4.5
+        },
+        "rules": [
+          "recent-colour-photo",
+          "light-background",
+          "look-at-camera",
+          "no-shadows",
+          "no-reflections",
+          "no-cap-dark-glasses"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 200,
+          "height": 230
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "photo.jpg"
+      }
+    },
+    {
+      "type": "signature",
+      "sourceIds": [
+        "po-xvi",
+        "csa-xvi"
+      ],
+      "official": {
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 140,
+          "height": 60
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 10,
+          "max": 20
+        },
+        "fileName": "signature.jpg"
+      }
+    },
+    {
+      "type": "thumb",
+      "sourceIds": [
+        "po-xvi",
+        "csa-xvi"
+      ],
+      "official": {
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-or-blue-ink",
+          "own-hand",
+          "right-thumb-allowed",
+          "other-finger-allowed"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 240,
+          "height": 240
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 20,
+          "max": 50
+        },
+        "fileName": "left-thumb.jpg"
+      }
+    },
+    {
+      "type": "declaration",
+      "sourceIds": [
+        "po-xvi",
+        "csa-xvi"
+      ],
+      "official": {
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "rules": [
+          "white-paper",
+          "black-ink",
+          "in-english",
+          "exact-text",
+          "own-hand",
+          "not-capitals"
+        ]
+      },
+      "output": {
+        "pixels": {
+          "width": 800,
+          "height": 400
+        },
+        "dpi": 200,
+        "kb": {
+          "min": 50,
+          "max": 100
+        },
+        "fileName": "declaration.jpg"
+      }
+    }
+  ],
+  "notes": [
+    "small-signature",
+    "photo-shape",
+    "ibps-certificate"
+  ]
+}
